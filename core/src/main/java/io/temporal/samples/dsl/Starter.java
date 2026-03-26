@@ -27,13 +27,6 @@ public class Starter {
         WorkflowServiceStubs.newServiceStubs(profile.toWorkflowServiceStubsOptions());
     WorkflowClient client = WorkflowClient.newInstance(service, profile.toWorkflowClientOptions());
 
-    // moved to registrator
-    // Start workflow worker (handles Workflow Tasks)
-    // WorkerFactory factory = WorkerFactory.newInstance(client);
-    // Worker worker = factory.newWorker("dsl-task-queue");
-    // worker.registerWorkflowImplementationTypes(GenericDslWorkflow.class);
-    // factory.start();
-
     // Trigger workflow execution
     WorkflowStub workflow =
         client.newUntypedWorkflowStub(
