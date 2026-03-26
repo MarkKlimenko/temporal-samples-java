@@ -1,4 +1,4 @@
-package io.temporal.samples.dsl;
+package io.temporal.samples.dsl.worker;
 
 import java.util.Map;
 import java.util.concurrent.TimeUnit;

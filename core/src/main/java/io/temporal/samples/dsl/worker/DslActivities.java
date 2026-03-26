@@ -1,4 +1,4 @@
-package io.temporal.samples.dsl;
+package io.temporal.samples.dsl.worker;
 
 import io.temporal.activity.ActivityInterface;
 import java.util.Map;

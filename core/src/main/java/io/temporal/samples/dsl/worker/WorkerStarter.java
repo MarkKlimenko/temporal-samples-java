@@ -2,7 +2,6 @@ package io.temporal.samples.dsl.worker;
 
 import io.temporal.client.WorkflowClient;
 import io.temporal.envconfig.ClientConfigProfile;
-import io.temporal.samples.dsl.DslActivitiesImpl;
 import io.temporal.samples.dsl.DslWorkflowImpl;
 import io.temporal.serviceclient.WorkflowServiceStubs;
 import io.temporal.worker.Worker;
