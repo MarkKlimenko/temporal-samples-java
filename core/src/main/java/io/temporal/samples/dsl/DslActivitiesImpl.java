@@ -1,30 +1,31 @@
 package io.temporal.samples.dsl;
 
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 public class DslActivitiesImpl implements DslActivities {
   @Override
-  public String one() {
+  public Map<String, Object> one(Map<String, Object> input) {
     sleep(1);
-    return "Activity one done...";
+    return Map.of("oneResult", "Activity one done TEST... + " + input);
   }
 
   @Override
-  public String two() {
+  public Map<String, Object> two(Map<String, Object> input) {
     sleep(1);
-    return "Activity two done...";
+    return Map.of("twoResult", "Activity one done TEST... + " + input);
   }
 
   @Override
-  public String three() {
+  public Map<String, Object> three(Map<String, Object> input) {
     sleep(1);
-    return "Activity three done...";
+    return Map.of("threeResult", "Activity one done TEST... + " + input);
   }
 
   @Override
-  public String four() {
+  public Map<String, Object> four(Map<String, Object> input) {
     sleep(1);
-    return "Activity four done...";
+    return Map.of("fourResult", "Activity one done TEST... + " + input);
   }
 
   private void sleep(int seconds) {

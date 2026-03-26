@@ -9,8 +9,8 @@ import io.temporal.samples.dsl.model.FlowAction;
 import io.temporal.workflow.ActivityStub;
 import io.temporal.workflow.Workflow;
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class DslWorkflowImpl implements DslWorkflow {
   @Override
@@ -21,7 +21,8 @@ public class DslWorkflowImpl implements DslWorkflow {
     }
 
     try {
-      return runActions(flow, input);
+      runActions(flow, input);
+      return "55555";
     } catch (ActivityFailure e) {
       throw ApplicationFailure.newFailure(
           "failing execution after compensation initiated", e.getCause().getClass().getName());
@@ -29,7 +30,9 @@ public class DslWorkflowImpl implements DslWorkflow {
   }
 
   private String runActions(Flow flow, String input) {
-    List<String> results = new ArrayList<>();
+    Map<String, Object> context = new HashMap<>();
+    context.put("input", input);
+
     for (FlowAction action : flow.getActions()) {
       // build activity options based on flow action input
       ActivityOptions.Builder activityOptionsBuilder = ActivityOptions.newBuilder();
@@ -42,8 +45,9 @@ public class DslWorkflowImpl implements DslWorkflow {
       // create untyped activity stub and run activity based on flow action
       ActivityStub activityStub = Workflow.newUntypedActivityStub(activityOptionsBuilder.build());
 
-      results.add(activityStub.execute(action.getAction(), String.class, input));
+      Map<String, Object> result = activityStub.execute(action.getAction(), Map.class, context);
+      context.putAll(result);
     }
-    return String.join(",", results);
+    return "12345";
   }
 }

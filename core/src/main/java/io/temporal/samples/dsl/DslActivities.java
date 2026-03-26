@@ -1,14 +1,15 @@
 package io.temporal.samples.dsl;
 
 import io.temporal.activity.ActivityInterface;
+import java.util.Map;
 
 @ActivityInterface
 public interface DslActivities {
-  String one();
+  Map<String, Object> one(Map<String, Object> input);
 
-  String two();
+  Map<String, Object> two(Map<String, Object> input);
 
-  String three();
+  Map<String, Object> three(Map<String, Object> input);
 
-  String four();
+  Map<String, Object> four(Map<String, Object> input);
 }
