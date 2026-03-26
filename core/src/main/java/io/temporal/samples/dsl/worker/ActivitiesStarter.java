@@ -7,7 +7,7 @@ import io.temporal.worker.Worker;
 import io.temporal.worker.WorkerFactory;
 import java.io.IOException;
 
-public class WorkerStarter {
+public class ActivitiesStarter {
 
   public static void main(String[] args) {
 
