@@ -14,27 +14,21 @@ import java.util.Map;
 
 public class DslWorkflowImpl implements DslWorkflow {
   @Override
-  public String run(Flow flow, String input) {
-    if (flow == null || flow.getActions().isEmpty()) {
-      throw ApplicationFailure.newFailure(
-          "Flow is null or does not have any actions", "illegal flow");
-    }
-
+  public Map<String, Object> run(Flow flow, String input) {
     try {
-      runActions(flow, input);
-      return "55555";
+      return runActions(flow, input);
     } catch (ActivityFailure e) {
       throw ApplicationFailure.newFailure(
           "failing execution after compensation initiated", e.getCause().getClass().getName());
     }
   }
 
-  private String runActions(Flow flow, String input) {
+  private Map<String, Object> runActions(Flow flow, String input) {
     Map<String, Object> context = new HashMap<>();
     context.put("input", input);
 
     for (FlowAction action : flow.getActions()) {
-      // build activity options based on flow action input
+      // build activity options
       ActivityOptions.Builder activityOptionsBuilder = ActivityOptions.newBuilder();
       activityOptionsBuilder.setStartToCloseTimeout(
           Duration.ofSeconds(action.getStartToCloseSec()));
@@ -42,12 +36,16 @@ public class DslWorkflowImpl implements DslWorkflow {
         activityOptionsBuilder.setRetryOptions(
             RetryOptions.newBuilder().setMaximumAttempts(action.getRetries()).build());
       }
-      // create untyped activity stub and run activity based on flow action
+
+      // create untyped activity
       ActivityStub activityStub = Workflow.newUntypedActivityStub(activityOptionsBuilder.build());
 
+
+      // execute activity and update context
       Map<String, Object> result = activityStub.execute(action.getAction(), Map.class, context);
       context.putAll(result);
     }
-    return "12345";
+
+    return context;
   }
 }

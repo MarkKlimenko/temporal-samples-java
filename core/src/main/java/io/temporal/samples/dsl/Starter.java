@@ -33,9 +33,8 @@ public class Starter {
                 .setTaskQueue("dsl-task-queue")
                 .build());
 
-    WorkflowClient.start(workflow::run, flow, "sample inputTE");
-
-    System.out.println("your id: " + 123);
+    WorkflowClient.start(workflow::run, flow, "sample input");
+    System.out.println("Workflow started.");
   }
 
   private static Flow getFlowFromResource() {
