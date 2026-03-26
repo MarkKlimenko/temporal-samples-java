@@ -7,6 +7,8 @@ import io.temporal.client.WorkflowStub;
 import io.temporal.envconfig.ClientConfigProfile;
 import io.temporal.samples.dsl.model.Flow;
 import io.temporal.serviceclient.WorkflowServiceStubs;
+import io.temporal.worker.Worker;
+import io.temporal.worker.WorkerFactory;
 import java.io.IOException;
 
 public class Starter {
@@ -26,6 +28,13 @@ public class Starter {
         WorkflowServiceStubs.newServiceStubs(profile.toWorkflowServiceStubsOptions());
     WorkflowClient client = WorkflowClient.newInstance(service, profile.toWorkflowClientOptions());
 
+    // Start workflow worker (handles Workflow Tasks)
+    WorkerFactory factory = WorkerFactory.newInstance(client);
+    Worker worker = factory.newWorker("dsl-task-queue");
+    worker.registerWorkflowImplementationTypes(GenericDslWorkflow.class);
+    factory.start();
+
+    // Trigger workflow execution
     WorkflowStub workflow =
         client.newUntypedWorkflowStub(
             flow.getId(),
