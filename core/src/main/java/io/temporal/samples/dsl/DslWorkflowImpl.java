@@ -40,7 +40,6 @@ public class DslWorkflowImpl implements DslWorkflow {
       // create untyped activity
       ActivityStub activityStub = Workflow.newUntypedActivityStub(activityOptionsBuilder.build());
 
-
       // execute activity and update context
       Map<String, Object> result = activityStub.execute(action.getAction(), Map.class, context);
       context.putAll(result);

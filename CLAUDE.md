@@ -2,10 +2,6 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Scope
-
-Currently only working in `core/src/main/java/io/temporal/samples/dsl/`. Do not make changes outside this directory.
-
 ## Build & Test Commands
 
 ```bash

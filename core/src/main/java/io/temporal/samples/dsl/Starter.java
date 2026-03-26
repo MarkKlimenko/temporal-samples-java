@@ -3,6 +3,7 @@ package io.temporal.samples.dsl;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.temporal.client.WorkflowClient;
 import io.temporal.client.WorkflowOptions;
+import io.temporal.client.WorkflowStub;
 import io.temporal.envconfig.ClientConfigProfile;
 import io.temporal.samples.dsl.model.Flow;
 import io.temporal.serviceclient.WorkflowServiceStubs;
@@ -25,15 +26,15 @@ public class Starter {
         WorkflowServiceStubs.newServiceStubs(profile.toWorkflowServiceStubsOptions());
     WorkflowClient client = WorkflowClient.newInstance(service, profile.toWorkflowClientOptions());
 
-    DslWorkflow workflow =
-        client.newWorkflowStub(
-            DslWorkflow.class,
+    WorkflowStub workflow =
+        client.newUntypedWorkflowStub(
+            flow.getId(),
             WorkflowOptions.newBuilder()
                 .setWorkflowId("dsl-workflow")
                 .setTaskQueue("dsl-task-queue")
                 .build());
 
-    WorkflowClient.start(workflow::run, flow, "sample input");
+    workflow.start(flow, "sample input");
     System.out.println("Workflow started.");
   }
 

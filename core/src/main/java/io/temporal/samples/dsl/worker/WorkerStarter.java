@@ -2,7 +2,7 @@ package io.temporal.samples.dsl.worker;
 
 import io.temporal.client.WorkflowClient;
 import io.temporal.envconfig.ClientConfigProfile;
-import io.temporal.samples.dsl.DslWorkflowImpl;
+import io.temporal.samples.dsl.DslDynamicWorkflow;
 import io.temporal.serviceclient.WorkflowServiceStubs;
 import io.temporal.worker.Worker;
 import io.temporal.worker.WorkerFactory;
@@ -26,7 +26,7 @@ public class WorkerStarter {
 
     WorkerFactory factory = WorkerFactory.newInstance(client);
     Worker worker = factory.newWorker("dsl-task-queue");
-    worker.registerWorkflowImplementationTypes(DslWorkflowImpl.class);
+    worker.registerWorkflowImplementationTypes(DslDynamicWorkflow.class);
     worker.registerActivitiesImplementations(new DslActivitiesImpl());
     factory.start();
   }
