@@ -7,6 +7,7 @@ import io.temporal.worker.Worker;
 import io.temporal.worker.WorkerFactory;
 import java.io.IOException;
 
+// ./gradlew -q execute -PmainClass=io.temporal.samples.dsl.worker.ActivitiesStarter
 public class ActivitiesStarter {
 
   public static void main(String[] args) {

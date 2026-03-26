@@ -9,6 +9,7 @@ import io.temporal.samples.dsl.model.Flow;
 import io.temporal.serviceclient.WorkflowServiceStubs;
 import java.io.IOException;
 
+// ./gradlew -q execute -PmainClass=io.temporal.samples.dsl.Starter
 public class Starter {
 
   public static void main(String[] args) {
@@ -36,7 +37,7 @@ public class Starter {
     // Trigger workflow execution
     WorkflowStub workflow =
         client.newUntypedWorkflowStub(
-            "jopa",
+            "jopa 2",
             WorkflowOptions.newBuilder()
                 .setWorkflowId("dsl-workflow")
                 .setTaskQueue("dsl-task-queue")
