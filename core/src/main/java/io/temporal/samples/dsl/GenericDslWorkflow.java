@@ -18,6 +18,7 @@ public class GenericDslWorkflow implements DynamicWorkflow {
 
   @Override
   public Object execute(EncodedValues args) {
+    System.out.println("Starting workflow...");
     String input = args.get(1, String.class);
     Flow flow = args.get(0, Flow.class);
 
