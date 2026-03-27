@@ -1,7 +1,8 @@
 package io.temporal.samples.dsl.model;
 
 public class FlowAction {
-  private String action;
+  private String name;
+  private String type;
   private String compensateBy;
   private int retries;
   private int startToCloseSec;
@@ -10,20 +11,29 @@ public class FlowAction {
   public FlowAction() {}
 
   public FlowAction(
-      String action, String compensateBy, int retries, int startToCloseSec, int next) {
-    this.action = action;
+      String name, String type, String compensateBy, int retries, int startToCloseSec, int next) {
+    this.name = name;
+    this.type = type;
     this.compensateBy = compensateBy;
     this.retries = retries;
     this.startToCloseSec = startToCloseSec;
     this.next = next;
   }
 
-  public String getAction() {
-    return action;
+  public String getName() {
+    return name;
   }
 
-  public void setAction(String action) {
-    this.action = action;
+  public void setName(String name) {
+    this.name = name;
+  }
+
+  public String getType() {
+    return type;
+  }
+
+  public void setType(String type) {
+    this.type = type;
   }
 
   public String getCompensateBy() {

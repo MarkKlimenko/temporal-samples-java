@@ -4,24 +4,34 @@
   "description": "Sample Flow Definition",
   "actions": [
     {
-      "action": "One",
+      "name": "One",
+      "type": "action",
+      "description": "Sample Action One",
       "retries": 10,
       "startToCloseSec": 3
     },
     {
-      "action": "Two",
+      "name": "Two",
+      "type": "action",
       "retries": 8,
       "startToCloseSec": 3
     },
     {
-      "action": "Three",
+      "name": "Three",
+      "type": "action",
       "retries": 10,
       "startToCloseSec": 4
     },
     {
-      "action": "Four",
+      "name": "Four",
+      "type": "action",
       "retries": 9,
       "startToCloseSec": 5
+    },
+    {
+      "name": "Five",
+      "type": "listener",
+      "startToCloseSec": 50
     }
   ]
 }

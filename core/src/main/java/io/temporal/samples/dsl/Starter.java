@@ -38,6 +38,9 @@ public class Starter {
                 .build());
 
     workflow.start(flow, "sample input 2");
+
+    // workflow.signal("Five", Map.of("approvedBy", "user123"));
+
     System.out.println("Workflow started.");
   }
 

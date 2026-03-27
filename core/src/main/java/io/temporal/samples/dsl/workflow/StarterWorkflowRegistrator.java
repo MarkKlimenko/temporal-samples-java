@@ -1,4 +1,4 @@
-package io.temporal.samples.dsl;
+package io.temporal.samples.dsl.workflow;
 
 import io.temporal.client.WorkflowClient;
 import io.temporal.envconfig.ClientConfigProfile;
@@ -7,7 +7,7 @@ import io.temporal.worker.Worker;
 import io.temporal.worker.WorkerFactory;
 import java.io.IOException;
 
-// ./gradlew -q execute -PmainClass=io.temporal.samples.dsl.StarterWorkflowRegistrator
+// ./gradlew -q execute -PmainClass=io.temporal.samples.dsl.workflow.StarterWorkflowRegistrator
 public class StarterWorkflowRegistrator {
 
   public static void main(String[] args) {
