@@ -8,12 +8,14 @@ import io.temporal.failure.ApplicationFailure;
 import io.temporal.samples.dsl.model.Flow;
 import io.temporal.samples.dsl.model.FlowAction;
 import io.temporal.workflow.ActivityStub;
+import io.temporal.workflow.CancellationScope;
 import io.temporal.workflow.DynamicSignalHandler;
 import io.temporal.workflow.DynamicWorkflow;
 import io.temporal.workflow.Workflow;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class GenericDslWorkflow implements DynamicWorkflow {
 
@@ -50,11 +52,23 @@ public class GenericDslWorkflow implements DynamicWorkflow {
     for (FlowAction action : flow.getActions()) {
       if ("listener".equals(action.getType())) {
         String signalName = action.getName();
-        boolean received =
-            Workflow.await(
-                Duration.ofSeconds(action.getStartToCloseSec()),
-                () -> receivedSignals.containsKey(signalName));
-        if (received) {
+        AtomicBoolean timedOut = new AtomicBoolean(false);
+
+        CancellationScope timerScope =
+            Workflow.newCancellationScope(
+                () ->
+                    Workflow.newTimer(Duration.ofSeconds(action.getStartToCloseSec()))
+                        .thenApply(
+                            v -> {
+                              timedOut.set(true);
+                              return null;
+                            }));
+        timerScope.run();
+
+        Workflow.await(() -> receivedSignals.containsKey(signalName) || timedOut.get());
+
+        if (!timedOut.get()) {
+          timerScope.cancel("signal received");
           context.putAll(receivedSignals.get(signalName));
         } else {
           throw ApplicationFailure.newNonRetryableFailure(

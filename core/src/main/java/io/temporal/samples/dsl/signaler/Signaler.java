@@ -16,9 +16,9 @@ public class Signaler {
     WorkflowClient client = WorkflowClient.newInstance(service, profile.toWorkflowClientOptions());
 
     String workflowId =
-        "dsl-workflowa8821660-d61c-4125-806f-05cfc5dca42d"; // передаём сюда Id, берем из админки
+        "dsl-workflowbee5d6c3-b50d-40d0-9937-1e65fddc43d8"; // передаём сюда Id, берем из админки
     // пока что
-    String signalName = "Five";
+    String signalName = "Listener1";
     Map<String, Object> context = Map.of("approvedBy", "user123");
 
     WorkflowStub stub = client.newUntypedWorkflowStub(workflowId);
