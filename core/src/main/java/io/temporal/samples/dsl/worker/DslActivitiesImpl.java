@@ -5,25 +5,25 @@ import java.util.concurrent.TimeUnit;
 
 public class DslActivitiesImpl implements DslActivities {
   @Override
-  public Map<String, Object> one(Map<String, Object> input) {
+  public Map<String, Object> createPayment(Map<String, Object> input) {
     sleep(1);
     return Map.of("oneResult", "Activity one done TEST... + " + input);
   }
 
   @Override
-  public Map<String, Object> two(Map<String, Object> input) {
+  public Map<String, Object> validatePayment(Map<String, Object> input) {
     sleep(1);
     return Map.of("twoResult", "Activity one done TEST... + " + input);
   }
 
   @Override
-  public Map<String, Object> three(Map<String, Object> input) {
+  public Map<String, Object> feeModule(Map<String, Object> input) {
     sleep(1);
     return Map.of("threeResult", "Activity one done TEST... + " + input);
   }
 
   @Override
-  public Map<String, Object> four(Map<String, Object> input) {
+  public Map<String, Object> processAml(Map<String, Object> input) {
     sleep(1);
     return Map.of("fourResult", "Activity one done TEST... + " + input);
   }

@@ -4,25 +4,25 @@
   "description": "Sample Flow Definition",
   "actions": [
     {
-      "name": "One",
+      "name": "CreatePayment",
       "type": "activity",
       "retries": 10,
       "startToCloseSec": 3
     },
     {
-      "name": "Two",
+      "name": "ValidatePayment",
       "type": "activity",
       "retries": 8,
       "startToCloseSec": 3
     },
     {
-      "name": "Three",
+      "name": "FeeModule",
       "type": "activity",
       "retries": 10,
       "startToCloseSec": 4
     },
     {
-      "name": "Four",
+      "name": "ProcessAml",
       "type": "activity",
       "retries": 9,
       "startToCloseSec": 5
