@@ -1,5 +1,13 @@
 package io.temporal.samples.dsl.workflow;
 
+import dev.cel.common.CelAbstractSyntaxTree;
+import dev.cel.common.types.SimpleType;
+import dev.cel.compiler.CelCompiler;
+import dev.cel.compiler.CelCompilerBuilder;
+import dev.cel.compiler.CelCompilerFactory;
+import dev.cel.runtime.CelEvaluationException;
+import dev.cel.runtime.CelRuntime;
+import dev.cel.runtime.CelRuntimeFactory;
 import io.temporal.activity.ActivityOptions;
 import io.temporal.common.RetryOptions;
 import io.temporal.common.converter.EncodedValues;
@@ -50,6 +58,14 @@ public class GenericDslWorkflow implements DynamicWorkflow {
     context.put("input", input);
 
     for (FlowAction action : flow.getActions()) {
+      if (action.getCondition() != null && !evaluateCondition(action.getCondition(), context)) {
+        Workflow.getLogger(GenericDslWorkflow.class)
+            .info(
+                "Skipping action '{}': condition not met: {}",
+                action.getName(),
+                action.getCondition());
+        continue;
+      }
       if ("listener".equals(action.getType())) {
         String signalName = action.getName();
         AtomicBoolean timedOut = new AtomicBoolean(false);
@@ -93,5 +109,29 @@ public class GenericDslWorkflow implements DynamicWorkflow {
     }
 
     return context;
+  }
+
+  private boolean evaluateCondition(String expression, Map<String, Object> context) {
+    try {
+      CelCompilerBuilder compilerBuilder = CelCompilerFactory.standardCelCompilerBuilder();
+      for (Map.Entry<String, Object> entry : context.entrySet()) {
+        compilerBuilder.addVar(entry.getKey(), SimpleType.DYN);
+      }
+      CelCompiler compiler = compilerBuilder.build();
+
+      CelAbstractSyntaxTree ast = compiler.compile(expression).getAst();
+
+      CelRuntime runtime = CelRuntimeFactory.standardCelRuntimeBuilder().build();
+      CelRuntime.Program program = runtime.createProgram(ast);
+
+      Object result = program.eval(context);
+      return Boolean.TRUE.equals(result);
+    } catch (CelEvaluationException e) {
+      throw ApplicationFailure.newNonRetryableFailure(
+          "Failed to evaluate condition: " + expression, "ConditionEvaluationError", e);
+    } catch (Exception e) {
+      throw ApplicationFailure.newNonRetryableFailure(
+          "Failed to compile condition: " + expression, "ConditionCompileError", e);
+    }
   }
 }

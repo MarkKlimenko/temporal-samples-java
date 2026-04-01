@@ -7,6 +7,7 @@ public class FlowAction {
   private int retries;
   private int startToCloseSec;
   private int next;
+  private String condition;
 
   public FlowAction() {}
 
@@ -66,5 +67,13 @@ public class FlowAction {
 
   public void setNext(int next) {
     this.next = next;
+  }
+
+  public String getCondition() {
+    return condition;
+  }
+
+  public void setCondition(String condition) {
+    this.condition = condition;
   }
 }

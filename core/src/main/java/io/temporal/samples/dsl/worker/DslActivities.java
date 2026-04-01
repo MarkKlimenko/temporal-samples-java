@@ -19,5 +19,5 @@ public interface DslActivities {
 
   Map<String, Object> aggregateAmlResult(Map<String, Object> input);
 
-  Map<String, Object> logAmlRepost(Map<String, Object> input);
+  Map<String, Object> logAmlReport(Map<String, Object> input);
 }

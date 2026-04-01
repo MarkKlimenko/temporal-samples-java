@@ -53,7 +53,7 @@ public class DslActivitiesImpl implements DslActivities {
   }
 
   @Override
-  public Map<String, Object> logAmlRepost(Map<String, Object> input) {
+  public Map<String, Object> logAmlReport(Map<String, Object> input) {
     sleep(2);
     return Map.of("report", "csv result of AML check");
   }

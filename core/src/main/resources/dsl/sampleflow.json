@@ -47,10 +47,11 @@
     {
       "name": "AwaitAmlOfficerDecision",
       "type": "listener",
-      "startToCloseSec": 50
+      "startToCloseSec": 120,
+      "condition": "aggregatedScore >= 40"
     },
     {
-      "name": "LogAmlRepost",
+      "name": "LogAmlReport",
       "type": "activity",
       "retries": 3,
       "startToCloseSec": 10
