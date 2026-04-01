@@ -24,7 +24,7 @@ public class GenericDslWorkflow implements DynamicWorkflow {
   @Override
   public Object execute(EncodedValues args) {
     System.out.println("Starting workflow...");
-    String input = args.get(1, String.class);
+    Map<String, Object> input = args.get(1, Map.class);
     Flow flow = args.get(0, Flow.class);
 
     Workflow.registerListener(
@@ -45,7 +45,7 @@ public class GenericDslWorkflow implements DynamicWorkflow {
     }
   }
 
-  private Map<String, Object> runActions(Flow flow, String input) {
+  private Map<String, Object> runActions(Flow flow, Map<String, Object> input) {
     Map<String, Object> context = new HashMap<>();
     context.put("input", input);
 

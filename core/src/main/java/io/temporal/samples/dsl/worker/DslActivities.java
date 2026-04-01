@@ -5,11 +5,19 @@ import java.util.Map;
 
 @ActivityInterface
 public interface DslActivities {
-  Map<String, Object> createPayment(Map<String, Object> input);
+  Map<String, Object> createAmlProcess(Map<String, Object> input);
 
-  Map<String, Object> validatePayment(Map<String, Object> input);
+  Map<String, Object> getUserInformation(Map<String, Object> input);
 
-  Map<String, Object> feeModule(Map<String, Object> input);
+  Map<String, Object> getPaymentInformation(Map<String, Object> input);
 
-  Map<String, Object> processAml(Map<String, Object> input);
+  Map<String, Object> checkBlackListUsaOfac(Map<String, Object> input);
+
+  Map<String, Object> checkBlackListUkOfsi(Map<String, Object> input);
+
+  Map<String, Object> checkPaymentSumsub(Map<String, Object> input);
+
+  Map<String, Object> aggregateAmlResult(Map<String, Object> input);
+
+  Map<String, Object> logAmlRepost(Map<String, Object> input);
 }

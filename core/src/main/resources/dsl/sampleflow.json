@@ -1,41 +1,59 @@
 {
-  "id": "sampleFlow",
-  "name": "Sample Flow One",
-  "description": "Sample Flow Definition",
+  "id": "amlFlow",
+  "name": "Sample AML Flow",
   "actions": [
     {
-      "name": "CreatePayment",
+      "name": "CreateAmlProcess",
+      "type": "activity",
+      "retries": 3,
+      "startToCloseSec": 10
+    },
+    {
+      "name": "GetUserInformation",
+      "type": "activity",
+      "retries": 3,
+      "startToCloseSec": 10
+    },
+    {
+      "name": "GetPaymentInformation",
+      "type": "activity",
+      "retries": 3,
+      "startToCloseSec": 10
+    },
+    {
+      "name": "CheckBlackListUsaOfac",
       "type": "activity",
       "retries": 10,
-      "startToCloseSec": 3
+      "startToCloseSec": 10
     },
     {
-      "name": "ValidatePayment",
-      "type": "activity",
-      "retries": 8,
-      "startToCloseSec": 3
-    },
-    {
-      "name": "FeeModule",
+      "name": "CheckBlackListUkOfsi",
       "type": "activity",
       "retries": 10,
-      "startToCloseSec": 4
+      "startToCloseSec": 10
     },
     {
-      "name": "ProcessAml",
+      "name": "CheckPaymentSumsub",
       "type": "activity",
-      "retries": 9,
-      "startToCloseSec": 5
+      "retries": 10,
+      "startToCloseSec": 20
     },
     {
-      "name": "Listener1",
+      "name": "AggregateAmlResult",
+      "type": "activity",
+      "retries": 3,
+      "startToCloseSec": 10
+    },
+    {
+      "name": "AwaitAmlOfficerDecision",
       "type": "listener",
       "startToCloseSec": 50
     },
     {
-      "name": "Listener2",
-      "type": "listener",
-      "startToCloseSec": 50
+      "name": "LogAmlRepost",
+      "type": "activity",
+      "retries": 3,
+      "startToCloseSec": 10
     }
   ]
 }

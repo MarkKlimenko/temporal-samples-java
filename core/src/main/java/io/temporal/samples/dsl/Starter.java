@@ -8,6 +8,7 @@ import io.temporal.envconfig.ClientConfigProfile;
 import io.temporal.samples.dsl.model.Flow;
 import io.temporal.serviceclient.WorkflowServiceStubs;
 import java.io.IOException;
+import java.util.Map;
 import java.util.UUID;
 
 // ./gradlew -q execute -PmainClass=io.temporal.samples.dsl.Starter
@@ -37,7 +38,7 @@ public class Starter {
                 .setTaskQueue("dsl-task-queue")
                 .build());
 
-    workflow.start(flow, "sample input 2");
+    workflow.start(flow, Map.of("paymentId", "13513"));
 
     // workflow.signal("Five", Map.of("approvedBy", "user123"));
 
