@@ -16,7 +16,7 @@ public class Signaler {
     WorkflowClient client = WorkflowClient.newInstance(service, profile.toWorkflowClientOptions());
 
     String workflowId =
-        "dsl-workflowc28af92e-9a80-464f-85de-e951867a622b"; // передаём сюда Id, берем из админки
+        "dsl-workflow5166abd3-0e1d-4fab-90ce-102e61b4afa5"; // передаём сюда Id, берем из админки
     // пока что
     String signalName = "AwaitAmlOfficerDecision";
     Map<String, Object> context = Map.of("approvedBy" + signalName, "user123");
