@@ -12,5 +12,5 @@ public interface AmlWorkflow {
   Map<String, Object> run(String paymentId);
 
   @SignalMethod
-  void awaitAmlOfficerDecision(Map<String, Object> decision);
+  void AwaitAmlOfficerDecision(Map<String, Object> decision);
 }
